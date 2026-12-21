@@ -1,0 +1,16 @@
+{
+  "name": "淨零碳的試煉之路～致敬Fion老師",
+  "short_name": "淨零碳試煉",
+  "description": "iPAS 淨零碳規劃管理師（初級、中級）鑑定特訓 App，免登入、免費分享。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FBF6EA",
+  "theme_color": "#2F5E2B",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
