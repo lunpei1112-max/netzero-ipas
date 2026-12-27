@@ -238,7 +238,7 @@ th{background:var(--accent-soft);color:var(--accent)}
 .guestbar{background:var(--gold-soft);color:var(--ink);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:13px}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.20</small></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
+<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.21</small></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <div id="modal"></div>
@@ -249,11 +249,12 @@ th{background:var(--accent-soft);color:var(--accent)}
 'use strict';
 var GUEST=(location.hash==='#guest');
 var KEY='ipas-nz-l1-v1', PASS=70, SUBS=[], SUB=null, CURKEY='ipas-nz-cur', VERKEY='ipas-nz-ver';
-var APP_VER='0.20';
+var APP_VER='0.21';
 var UPD=JSON.parse(document.getElementById('inline-updates').textContent),UPDBY={};UPD.items.forEach(function(u){UPDBY[u.id]=u;});
 var OLD_URL='https://claude.ai/artifact/QueEv6tD3g274UhXoCsFzS',SITE_URL='https://lunpei1112-max.github.io/netzero-ipas/';
 var ISOLD=(location.protocol!=='file:'&&!!SITE_URL&&location.href.indexOf(SITE_URL)!==0);
 var CHANGELOG=[
+ {v:'0.21',d:'2026-12-27',t:['備份碼改為一次包含四個科目（舊版備份碼仍可匯入）','每累積作答 100 題，首頁提醒備份']},
  {v:'0.20',d:'2026-12-27',t:['檢查新版時只抓一個很小的版本檔，省行動網路流量','修正：不再清掉同網站其他學習 App 的離線備份']},
  {v:'0.19',d:'2026-12-27',t:['新增更新提示：改版後第一次開啟，會告訴你改了什麼','使用中若線上有更新版，會出現「點此更新」','更新不會清掉你的學習紀錄']},
  {v:'0.18',d:'2026-12-24',t:['依主管機關與標準組織的公告重新查核（查核至 2026-12-24）：勘誤 5 項、法規與標準更新 13 項、草案提醒 6 項。','更正高碳洩漏事業碳費算法（K 值為零）：11204-333、334、S08 的答案已改。','RE100 加入條件 2025 年改版，相關題目、講義、速記卡已加註。','「我的」新增「更新對照」：原本／現在／依據／日期。受影響的題目與講義標示「v0.18 已更新」。','更新時不會清掉你已記錄的題數與輪次。']},
@@ -975,12 +976,34 @@ function renderModal(){
   h+='</div></div>';el.innerHTML=h;
 }
 
+/* ---------- backup ---------- */
+var REMKEY='ipas-nz-remind',BKEVERY=100;
+function subState(k){if(k===KEY)return S;var r=rawGet(k)||rawGet('ipas-bak-'+k);if(!r)return null;try{return JSON.parse(r);}catch(e){return null;}}
+function hasData(s){return !!s&&(Object.keys(s.ans||{}).length>0||Object.keys(s.read||{}).length>0||Object.keys(s.cards||{}).length>0);}
+function backupCode(){var o={nz:2,subs:{}};SUBS.forEach(function(x){if(!x.key)return;var s=subState(x.key);if(hasData(s))o.subs[x.key]=s;});return JSON.stringify(o);}
+function answered(){var n=0;SUBS.forEach(function(x){var s=x.key&&subState(x.key);if(s)Object.keys(s.ans||{}).forEach(function(id){var a=s.ans[id];n+=(a.c||0)+(a.w||0);});});return n;}
+function remindBase(){var v=parseInt(rawGet(REMKEY),10);return isNaN(v)?0:v;}
+function remindDone(){if(GUEST)return;var v=String(answered());lsSet(REMKEY,v);MEM[REMKEY]=v;idbPut(REMKEY,v);}
+function bkCard(){
+  if(GUEST||ui.tab!=='today')return '';
+  var n=answered(),b=remindBase();if(n<b){remindDone();return '';}
+  if(n-b<BKEVERY)return '';
+  return '<div class="card" id="bkremind"><b>💾 記得備份</b><p class="sm muted">上次備份或略過後，又作答了 '+(n-b)+' 題。存一份備份碼比較安心。</p><button class="btn pri" data-act="bkGo">去備份</button> <button class="btn" data-act="bkLater">下次再說</button></div>';
+}
+function importAll(o){
+  var keys=Object.keys(o.subs||{}).filter(function(k){var s=o.subs[k];return /^ipas-nz-[a-z0-9]+-v1$/.test(k)&&s&&s.ans&&s.read;});
+  if(!keys.length)throw new Error('x');
+  if(keys.some(function(k){return hasData(subState(k));})&&!window.confirm('匯入會覆蓋備份碼內 '+keys.length+' 個科目目前的紀錄，確定匯入嗎？'))return false;
+  keys.forEach(function(k){var s=Object.assign(freshState(),o.subs[k]);s=fixRd(s,o.subs[k]);s.ts=Date.now();var str=JSON.stringify(s);lsSet(k,str);MEM[k]=str;idbPut(k,str);if(k===KEY)S=s;});
+  return true;
+}
+
 /* ---------- main render ---------- */
 function render(){
   if(timerId){clearInterval(timerId);timerId=null;}
   var v={today:vToday,learn:vLearn,practice:vPractice,exam:vExam,cards:vCards,me:vMe}[ui.tab];
   var scrollY=window.scrollY;
-  $('#main').innerHTML=(GUEST?'<div class="guestbar">訪客模式：不儲存任何紀錄，關閉頁面即全部清空。</div>':'')+(ISOLD?'<div class="guestbar" style="background:var(--gold-soft)"><b>📣 已有新網址</b>：舊連結的進度可能無法保存。請改用 <b style="user-select:all;word-break:break-all">'+esc(SITE_URL)+'</b>。要搬移舊進度，先到「我的」→「備份與換裝置」產生備份碼，到新網址貼上匯入。</div>':'')+((!GUEST&&!ST.ls&&!ST.idb)?'<div class="guestbar" style="background:var(--gold-soft)"><b>⚠ 目前這個環境無法保存進度</b>，關閉後會歸零。請改用 Safari（或 Chrome）直接開啟連結再使用，並到「我的」→「資料保存狀態」查看。</div>':'')+v();
+  $('#main').innerHTML=(GUEST?'<div class="guestbar">訪客模式：不儲存任何紀錄，關閉頁面即全部清空。</div>':'')+(ISOLD?'<div class="guestbar" style="background:var(--gold-soft)"><b>📣 已有新網址</b>：舊連結的進度可能無法保存。請改用 <b style="user-select:all;word-break:break-all">'+esc(SITE_URL)+'</b>。要搬移舊進度，先到「我的」→「備份與換裝置」產生備份碼，到新網址貼上匯入。</div>':'')+((!GUEST&&!ST.ls&&!ST.idb)?'<div class="guestbar" style="background:var(--gold-soft)"><b>⚠ 目前這個環境無法保存進度</b>，關閉後會歸零。請改用 Safari（或 Chrome）直接開啟連結再使用，並到「我的」→「資料保存狀態」查看。</div>':'')+bkCard()+v();
   renderTabs();renderModal();tint();
   if(ui.top){window.scrollTo(0,0);ui.top=false;}else{window.scrollTo(0,scrollY);}
   if(ui.tab==='exam'&&ui.exView==='run'&&S.exam&&S.exam.limit){tickTimer();timerId=setInterval(tickTimer,1000);}
@@ -1081,9 +1104,11 @@ var A={
   mini2:function(){var m=nv('m2a'),g=parseFloat($('#m2g').value);$('#r2').textContent=m===null?'請輸入質量':fmt(m)+' kg × GWP '+g+' = '+fmt(m*g)+' kg CO₂e（'+fmt(m*g/1000)+' 公噸 CO₂e）';},
   mini3:function(){var a=nv('m3a'),b=nv('m3b'),y=nv('m3c');if(a===null||b===null||!a){$('#r3').textContent='請輸入基準與目標排放量';return;}var r=(a-b)/a*100;$('#r3').textContent='減量率 = '+fmt(r)+'%'+(y?'；年均線性減量率 = '+fmt(r/y)+'%／年':'');},
   rmWrong:function(v){delete S.wrong[v];save();render();},
-  exportData:function(){$('#bk').value=JSON.stringify(S);var m=$('#bkmsg');m.hidden=false;m.textContent='已產生備份碼，請複製後存到備忘錄。';},
+  exportData:function(){$('#bk').value=backupCode();var m=$('#bkmsg');m.hidden=false;m.textContent='已產生備份碼（含有紀錄的科目），請複製後存到備忘錄。';remindDone();},
+  bkGo:function(){go('me');var t=$('#bk');if(t){var d=t.closest('details');if(d){d.open=true;d.scrollIntoView();}}},
+  bkLater:function(){remindDone();render();},
   copyData:function(){
-    var t=$('#bk');if(!t.value)t.value=JSON.stringify(S);var m=$('#bkmsg');m.hidden=false;
+    var t=$('#bk');if(!t.value){t.value=backupCode();remindDone();}var m=$('#bkmsg');m.hidden=false;
     function sel(){t.focus();t.select();m.textContent='請長按選取文字後手動複製。';}
     try{navigator.clipboard.writeText(t.value).then(function(){m.textContent='已複製到剪貼簿。';},sel);}catch(e){sel();}
   },
@@ -1091,8 +1116,9 @@ var A={
     var m=$('#bkmsg');m.hidden=false;
     try{
       var o=JSON.parse($('#bk').value);
-      if(!o||typeof o!=='object'||!o.ans||!o.read)throw new Error('x');
-      S=fixRd(Object.assign(freshState(),o),o);save();m.textContent='匯入完成。';render();var m2=$('#bkmsg');if(m2){m2.hidden=false;m2.textContent='匯入完成。';var d=m2.closest('details');if(d)d.open=true;}
+      if(!o||typeof o!=='object')throw new Error('x');
+      if(o.nz===2){if(!importAll(o)){m.textContent='已取消匯入。';return;}}
+      else{if(!o.ans||!o.read)throw new Error('x');S=fixRd(Object.assign(freshState(),o),o);save();}m.textContent='匯入完成。';render();var m2=$('#bkmsg');if(m2){m2.hidden=false;m2.textContent='匯入完成。';var d=m2.closest('details');if(d)d.open=true;}
     }catch(e){m.textContent='備份碼格式不正確，請確認有完整貼上。';}
   },
   subPick:function(){ui.modal={t:'subj'};render();},
@@ -1151,7 +1177,7 @@ hydrate().then(function(){return loadJSON('subjects');}).then(function(list){
 <script>
 /* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
 (function(){
-var CUR="v0.20",CHECKED="2026-12-24",NOTES=["檢查新版時只抓一個很小的版本檔，省行動網路流量", "修正：不再清掉同網站其他學習 App 的離線備份", "更新不會清掉你的學習紀錄"],KEY="ipas-nz-seen";
+var CUR="v0.21",CHECKED="2026-12-24",NOTES=["備份碼改為一次包含四個科目（舊版備份碼仍可匯入）", "每累積作答 100 題，首頁提醒備份", "更新不會清掉你的學習紀錄"],KEY="ipas-nz-seen";
 function box(title,lines,label,fn){
   var old=document.getElementById('upd-box');if(old)old.remove();
   var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
