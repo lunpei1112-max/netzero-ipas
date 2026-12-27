@@ -238,7 +238,7 @@ th{background:var(--accent-soft);color:var(--accent)}
 .guestbar{background:var(--gold-soft);color:var(--ink);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:13px}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.18</small></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
+<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.19</small></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <div id="modal"></div>
@@ -249,11 +249,12 @@ th{background:var(--accent-soft);color:var(--accent)}
 'use strict';
 var GUEST=(location.hash==='#guest');
 var KEY='ipas-nz-l1-v1', PASS=70, SUBS=[], SUB=null, CURKEY='ipas-nz-cur', VERKEY='ipas-nz-ver';
-var APP_VER='0.18';
+var APP_VER='0.19';
 var UPD=JSON.parse(document.getElementById('inline-updates').textContent),UPDBY={};UPD.items.forEach(function(u){UPDBY[u.id]=u;});
 var OLD_URL='https://claude.ai/artifact/QueEv6tD3g274UhXoCsFzS',SITE_URL='https://lunpei1112-max.github.io/netzero-ipas/';
 var ISOLD=(location.protocol!=='file:'&&!!SITE_URL&&location.href.indexOf(SITE_URL)!==0);
 var CHANGELOG=[
+ {v:'0.19',d:'2026-12-27',t:['新增更新提示：改版後第一次開啟，會告訴你改了什麼','使用中若線上有更新版，會出現「點此更新」','更新不會清掉你的學習紀錄']},
  {v:'0.18',d:'2026-12-24',t:['依主管機關與標準組織的公告重新查核（查核至 2026-12-24）：勘誤 5 項、法規與標準更新 13 項、草案提醒 6 項。','更正高碳洩漏事業碳費算法（K 值為零）：11204-333、334、S08 的答案已改。','RE100 加入條件 2025 年改版，相關題目、講義、速記卡已加註。','「我的」新增「更新對照」：原本／現在／依據／日期。受影響的題目與講義標示「v0.18 已更新」。','更新時不會清掉你已記錄的題數與輪次。']},
  {v:'0.17',d:'2026-12-24',t:['「關於這個 App」最下方新增「完整說明與原始碼」連結；標題旁顯示版本號。']},
  {v:'0.16',d:'2026-12-21',t:['新增「安裝成 App」：可以把本站安裝到手機或電腦桌面，沒有網路時也能開啟並繼續刷題（Android／電腦用瀏覽器的「安裝」，iPhone 用 Safari 的「加入主畫面」，步驟寫在「關於這個 App」裡）。','新增專屬 App 圖示。','安裝只是把 App 本身存在你自己的裝置上，不會收集或上傳任何資料；有網路時會自動取得最新版。','更新時不會清掉你已記錄的題數與輪次。']},
@@ -383,7 +384,7 @@ function validate(){
 function loadJSON(name,dir){
   var el=document.getElementById('inline-'+(dir?dir+'-':'')+name);
   if(el)return Promise.resolve(JSON.parse(el.textContent));
-  return fetch('data/'+(dir?dir+'/':'')+name+'.json').then(function(r){if(!r.ok)throw new Error(name+' '+r.status);return r.json();});
+  return fetch('data/'+(dir?dir+'/':'')+name+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(name+' '+r.status);return r.json();});
 }
 
 /* ---------- weights & picking ---------- */
@@ -1100,7 +1101,7 @@ var A={
   reset:function(){ui.modal={t:'confirm',x:'清除所有學習紀錄？',sub:'包含答題紀錄、錯題本、模擬考成績與速記卡進度，無法復原。',ok:'清除',act:'resetYes'};render();},
   resetYes:function(){S=freshState();save();ui.modal=null;ui.pq=null;ui.sec=null;ui.exView='menu';render();}
 };
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.indexOf('github.io')>-1){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.indexOf('github.io')>-1){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){})})}}catch(e){}
 window.__t={S:function(){return S;},qMap:function(){return qMap;},okAns:okAns,finishExam:finishExam,startQuiz:startQuiz,render:render,save:save,pickExam:pickExam,boot:bootSubject,D:function(){return D;}};
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-act]');if(!t)return;
@@ -1146,4 +1147,33 @@ hydrate().then(function(){return loadJSON('subjects');}).then(function(list){
 })();
 </script>
 
+<script>
+/* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
+(function(){
+var CUR="v0.19",CHECKED="2026-12-24",NOTES=["新增更新提示：改版後第一次開啟，會告訴你改了什麼", "使用中若線上有更新版，會出現「點此更新」", "更新不會清掉你的學習紀錄"],KEY="ipas-nz-seen";
+function box(title,lines,label,fn){
+  var old=document.getElementById('upd-box');if(old)old.remove();
+  var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
+  d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;max-width:520px;margin:auto;max-height:65vh;overflow:auto;background:#fff;color:#1b1b2f;border:2px solid #f0a500;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.45);font:15px/1.6 system-ui,sans-serif;text-align:left';
+  var h=document.createElement('div');h.textContent=title;h.style.cssText='font-weight:700;margin-bottom:4px';d.appendChild(h);
+  lines.forEach(function(t){var p=document.createElement('div');p.textContent=t;d.appendChild(p)});
+  var b=document.createElement('button');b.type='button';b.textContent=label;
+  b.style.cssText='margin-top:10px;width:100%;padding:10px;border:0;border-radius:10px;background:#1b1b2f;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer';
+  b.onclick=function(){d.remove();fn()};d.appendChild(b);document.body.appendChild(d);
+}
+function seen(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+if(seen()!==CUR)box('🆕 已更新到 '+CUR,NOTES.map(function(t){return '・'+t}).concat('法規與標準查核至 '+CHECKED),'知道了',function(){try{localStorage.setItem(KEY,CUR)}catch(e){}});
+function num(x){return x.split('.').map(Number)}
+function newer(a,b){a=num(a);b=num(b);for(var i=0;i<Math.max(a.length,b.length);i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0}return false}
+function check(){
+  if(location.protocol==='file:')return;
+  fetch(location.pathname+'?upd='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+    var m=t.match(/id="appver"[^>]*>v([\d.]+)</);
+    if(m&&newer(m[1],CUR.slice(1)))box('有新版 v'+m[1],['目前開著的是 '+CUR+'，學習紀錄會保留。'],'點此更新',function(){location.replace(location.pathname+'?v='+m[1]+location.hash)});
+  }).catch(function(){});
+}
+check();
+document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+})();
+</script>
 </body></html>
