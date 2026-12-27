@@ -1,11 +1,11 @@
 // 淨零碳的試煉之路 service worker：只把 App 本身存在使用者自己的裝置上，讓它可離線開啟；不收集、不上傳任何資料。
-var VER='ipas-pwa-v0.19';
+var VER='ipas-pwa-v0.20';
 var CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(VER).then(function(c){return Promise.all(CORE.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}));
 });
 self.addEventListener('activate',function(e){
-  e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==VER}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}));
+  e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('ipas-pwa-')===0&&k!==VER}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}));
 });
 self.addEventListener('fetch',function(e){
   var r=e.request;
