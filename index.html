@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#2F5E2B"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="淨零碳試煉"><style>html,body{margin:0}.upd summary{font-weight:600}.upd a,.updi a{color:var(--accent);word-break:break-all}.updi{font-size:14px;margin-bottom:12px;overflow-wrap:anywhere}.updi p{margin:0 0 6px}
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#1F6B43"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="淨零碳試煉"><style>html,body{margin:0}.upd summary{font-weight:600}.upd a,.updi a{color:var(--accent);word-break:break-all}.updi{font-size:14px;margin-bottom:12px;overflow-wrap:anywhere}.updi p{margin:0 0 6px}
 </style></head><body>
 <title>iPAS淨零碳規劃管理師初、中級鑑定特訓App</title>
 <meta name="claude:search" content="手機優先的備考 App，供 iPAS 淨零碳規劃管理師初級與中級能力鑑定練習：講義、刷題、模擬考、錯題本、速記卡與計算機，淺色與深色模式，可匯出備份。外觀為青綠色系的學習工具，類似題庫刷題 App。">
@@ -253,9 +253,51 @@ th{background:var(--accent-soft);color:var(--accent)}
 .free{background:var(--accent-soft);border-left:6px solid var(--accent);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:15px;font-weight:500;line-height:1.65;box-shadow:0 1px 3px color-mix(in srgb,var(--accent) 25%,transparent)}.free b{color:var(--accent);font-size:15px}
 .note{background:var(--gold-soft);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px;color:var(--ink)}
 .guestbar{background:var(--gold-soft);color:var(--ink);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:13px}
+
+/* v0.24 森林綠漸層 */
+:root{--bg:#E9F4E3;--surface:#FFFFFF;--hd1:#1F6B43;--hd2:#4E9E63;--hd-ink:#FFFFFF;--ink:#1D2B1F;--muted:#3F4F38;--line:#C9DFC0;--soft:#E2F0DB;--accent:#1F6B43;--accent-ink:#FFFFFF;--accent-soft:#DAEDD1;--page:linear-gradient(180deg,#96CB96 0,#C3E3BC 240px,#DCEFD6 520px,#EEF7E9 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1F16;--surface:#182A1F;--hd1:#123A26;--hd2:#22603C;--hd-ink:#EAF7E4;--ink:#E8F3E2;--muted:#ABC2A6;--line:#2E4C38;--soft:#21382A;--accent:#8FD18A;--accent-ink:#0F2414;--accent-soft:#24442E;--page:linear-gradient(180deg,#1D4A30 0,#14301F 360px,#0F1F16 100%)}}
+:root[data-theme="dark"]{--bg:#0F1F16;--surface:#182A1F;--hd1:#123A26;--hd2:#22603C;--hd-ink:#EAF7E4;--ink:#E8F3E2;--muted:#ABC2A6;--line:#2E4C38;--soft:#21382A;--accent:#8FD18A;--accent-ink:#0F2414;--accent-soft:#24442E;--page:linear-gradient(180deg,#1D4A30 0,#14301F 360px,#0F1F16 100%)}
+body{background:var(--page) fixed var(--bg)}
+.hello{background:linear-gradient(160deg,#1F6B43,#3F8B55);color:#fff;border-radius:16px;padding:14px 16px}
+.hello h2{color:#fff}.hello p,.hello .muted{color:#EAF7E4;margin-bottom:0}
+/* v0.24 大字模式 */
+.fontbtn{background:transparent;color:var(--hd-ink);border:1px solid color-mix(in srgb,var(--hd-ink) 45%,transparent);border-radius:99px;padding:4px 10px;font-size:13px;min-height:34px;white-space:nowrap}
+.fontbtn[aria-pressed="true"]{background:#fff;color:#1F6B43;font-weight:700}
+.topbtns{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+html.big main{zoom:1.25}
+html.big .mask>*,html.big #exam-pop>.xp{zoom:1.2}
+html.big .tabs button{font-size:13px}
+
+/* v0.24 繽紛陪襯色：橘、藍、粉、紫 */
+:root{--p1:#FFE6BE;--p1b:#F5A623;--p2:#D8EDFB;--p2b:#1E88C8;--p3:#F9DDEB;--p3b:#D4537E;--p4:#E8E0FB;--p4b:#7F62D6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--p1:#4A3510;--p2:#123A55;--p3:#4A1F33;--p4:#31265C}}
+:root[data-theme="dark"]{--p1:#4A3510;--p2:#123A55;--p3:#4A1F33;--p4:#31265C}
+.top{border-bottom:4px solid var(--p1b)}
+button.xdl{border:1px solid var(--line);border-left:7px solid var(--p1b)}
+.xdl>span+span{border-left:2px dashed var(--p2b);padding-left:12px}
+.bites .bite.b1{background:var(--p1);border-bottom:4px solid var(--p1b)}
+.bites .bite.b2{background:var(--p2);border-bottom:4px solid var(--p2b)}
+.bites .bite.b3{background:var(--p3);border-bottom:4px solid var(--p3b)}
+.card.ring{background:var(--p4);border-color:var(--p4b)}
+.ring circle+circle{stroke:var(--p4b)}
+.daily{border-left:7px solid var(--p2b)}
+main .list>.item:nth-child(4n+1):not([style*="--cc"]):not(.calc){border-left:6px solid var(--p1b)}
+main .list>.item:nth-child(4n+2):not([style*="--cc"]):not(.calc){border-left:6px solid var(--p2b)}
+main .list>.item:nth-child(4n+3):not([style*="--cc"]):not(.calc){border-left:6px solid var(--p3b)}
+main .list>.item:nth-child(4n):not([style*="--cc"]):not(.calc){border-left:6px solid var(--p4b)}
+.row.wrap>.btn[data-v="exam"]{background:var(--p1);border-color:var(--p1b)}
+.row.wrap>.btn[data-v="practice"]{background:var(--p2);border-color:var(--p2b)}
+.row.wrap>.btn[data-v="learn"]{background:var(--p3);border-color:var(--p3b)}
+.tabs button:nth-child(1).on,.tabs button:nth-child(5).on{background:var(--p1)}
+.tabs button:nth-child(2).on,.tabs button:nth-child(6).on{background:var(--p2)}
+.tabs button:nth-child(3).on{background:var(--p3)}
+.tabs button:nth-child(4).on{background:var(--p4)}
+.tabs button:nth-child(1) svg{stroke:#C77D0A}.tabs button:nth-child(2) svg{stroke:var(--p2b)}.tabs button:nth-child(3) svg{stroke:var(--p3b)}.tabs button:nth-child(4) svg{stroke:var(--p4b)}.tabs button:nth-child(5) svg{stroke:#C77D0A}.tabs button:nth-child(6) svg{stroke:var(--p2b)}
+.tabs button.on{color:var(--ink)}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.23</small></h1><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button></div>
+<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.24</small></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <div id="modal"></div>
@@ -266,11 +308,12 @@ th{background:var(--accent-soft);color:var(--accent)}
 'use strict';
 var GUEST=(location.hash==='#guest');
 var KEY='ipas-nz-l1-v1', PASS=70, SUBS=[], SUB=null, CURKEY='ipas-nz-cur', VERKEY='ipas-nz-ver';
-var APP_VER='0.23';
+var APP_VER='0.24';
 var UPD=JSON.parse(document.getElementById('inline-updates').textContent),UPDBY={};UPD.items.forEach(function(u){UPDBY[u.id]=u;});
 var OLD_URL='https://claude.ai/artifact/QueEv6tD3g274UhXoCsFzS',SITE_URL='https://lunpei1112-max.github.io/netzero-ipas/';
 var ISOLD=(location.protocol!=='file:'&&!!SITE_URL&&location.href.indexOf(SITE_URL)!==0);
 var CHANGELOG=[
+ {v:'0.24',d:'2026-12-28',t:["修正：速記卡分類不再出現沒有卡片的「E116」", "畫面改為森林綠漸層，搭配橘、藍、粉、紫陪襯色（淺色與深色模式都套用）", "新增大字模式：按右上角「大字」，題目、選項、講義、倒數視窗一起放大，再按一次恢復", "更新時不會清掉你已記錄的題數與輪次。"]},
  {v:'0.23',d:'2026-12-28',t:["「116 年考試日程與報名」改為初級、中級同一頁顯示（初級在上），不論目前選哪一科都看得到兩級", "更新時不會清掉你已記錄的題數與輪次。"]},
  {v:'0.22',d:'2026-12-28',t:["新增考試倒數視窗：開啟 App 就看到中級、初級下一場考試還有幾天，可勾選「今天不再顯示」", "可以自己指定目標梯次；首頁點倒數卡片可再打開", "新增「116 年考試日程與報名」講義頁（依 116 年度簡章），報名與考試日期用不同顏色標示", "考試規則更新為 116 年度（中級每科 90 分鐘、成績保留到第三年度年底）", "更新時不會清掉你已記錄的題數與輪次。"]},
  {v:'0.21',d:'2026-12-27',t:['備份碼改為一次包含四個科目（舊版備份碼仍可匯入）','每累積作答 100 題，首頁提醒備份']},
@@ -289,6 +332,10 @@ var CHANGELOG=[
  {v:'0.8',d:'2026-12-11',t:['修正進度保存：改為雙重保存（瀏覽器儲存空間＋IndexedDB），關閉重開後自動還原已刷題數、錯題、輪次與已刷標記。','每輪不重複：本輪已刷過的題目會保留，整輪刷完才進入下一輪。','版本更新不影響進度：進度的儲存位置固定不變；每次換版前，App 會先自動留一份舊進度備份。','「我的」新增「資料保存狀態」，可看到目前能否保存；若這個環境無法保存會明確提醒。','新增版本紀錄（本頁）。']},
  {v:'0.7 及以前',d:'（未逐版記錄）',t:['四個科目的講義、題庫與速記卡，模擬考、錯題本、依題型練習。','內建計算機（含做題時的小面板）、公式小抄、快速試算。','訪客模式、備份與換裝置、關於這個 App、QR Code、桌面圖示與設定說明。']}
 ];
+var BIGKEY='ipas-nz-big', BIG=false;
+try{BIG=localStorage.getItem(BIGKEY)==='1';}catch(e){}
+function applyBig(){document.documentElement.classList.toggle('big',BIG);var b=document.getElementById('fontbtn');if(b){b.setAttribute('aria-pressed',String(BIG));b.textContent=BIG?'大字 ✓':'大字';}}
+applyBig();
 var ST={ls:false,idb:false,ts:0},MEM={},IDB=null;
 try{localStorage.setItem('ipas-nz-probe','1');ST.ls=(localStorage.getItem('ipas-nz-probe')==='1');localStorage.removeItem('ipas-nz-probe');}catch(e){}
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -793,7 +840,7 @@ function vCards(){
   if(ui.cardSub==='tools')return h+vTools();
   var d=deck(),known=Object.keys(S.cards).length;
   h+='<div class="seg"><button data-act="cardMode" data-v="term" class="'+(ui.cardMode==='term'?'on':'')+'">名詞卡</button><button data-act="cardMode" data-v="cloze" class="'+(ui.cardMode==='cloze'?'on':'')+'">填空回想</button><button data-act="cardOnly" class="'+(ui.cardOnly?'on':'')+'">只看不熟的</button></div>';
-  var codes=['all'].concat(D.notes.sections.filter(function(s){return s.id!=='INFO';}).map(function(s){return s.id;}));
+  var codes=['all'].concat(D.notes.sections.filter(function(s){return s.id!=='INFO'&&s.id!=='E116';}).map(function(s){return s.id;}));
   h+='<div class="seg">'+codes.map(function(c){return '<button data-act="cardCode" data-v="'+c+'" class="'+(ui.cardCode===c?'on':'')+'">'+(c==='all'?'全部':c)+'</button>';}).join('')+'</div>';
   h+='<p class="muted sm">已記住 '+known+' / '+D.cards.length+' 張</p>';
   if(!d.length)return h+'<div class="card"><p>這個範圍沒有卡片，或都已經記住了。</p><button class="btn" data-act="cardOnly">顯示全部卡片</button></div>';
@@ -1094,6 +1141,7 @@ var A={
   tab:function(v){if(v!=='practice')ui.cs=null;if(v!=='me'){ui.about=false;ui.upd=false;}if(v==='learn'&&ui.tab==='learn')ui.sec=null;ui.tab=v;if(v==='exam'&&ui.exView==='run'&&!S.exam)ui.exView='menu';ui.top=true;render();},
   openSec:function(v){ui.sec=v;ui.tab='learn';ui.top=true;if(v!=='INFO'&&v!=='E116'){S.lastSec=v;save();}render();},
   examPop:function(){examPop();},
+  bigFont:function(){BIG=!BIG;if(!GUEST)lsSet(BIGKEY,BIG?'1':'0');applyBig();},
   backSec:function(){ui.sec=null;ui.top=true;render();},
   goNote:function(v){ui.pq=ui.pq;var ok=D.notes.sections.some(function(s){return s.id===v;});if(ok){ui.sec=v;}ui.tab='learn';ui.top=true;render();},
   toggleRead:function(v){if(S.read[v])delete S.read[v];else{S.read[v]=1;bump('r');}save();render();},
@@ -1249,7 +1297,7 @@ hydrate().then(function(){return loadJSON('subjects');}).then(function(list){
 <script>
 /* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
 (function(){
-var CUR="v0.23",CHECKED="2026-12-24",NOTES=["「116 年考試日程與報名」改為初級、中級同一頁顯示（初級在上），不論目前選哪一科都看得到兩級", "更新不會清掉你的學習紀錄"],KEY="ipas-nz-seen";
+var CUR="v0.24",CHECKED="2026-12-24",NOTES=["修正：速記卡分類不再出現沒有卡片的「E116」", "畫面改為森林綠漸層，搭配橘、藍、粉、紫陪襯色（淺色與深色模式都套用）", "新增大字模式：按右上角「大字」，題目、選項、講義、倒數視窗一起放大，再按一次恢復", "更新不會清掉你的學習紀錄"],KEY="ipas-nz-seen";
 function box(title,lines,label,fn){
   var old=document.getElementById('upd-box');if(old)old.remove();
   var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
