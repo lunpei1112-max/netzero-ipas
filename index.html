@@ -295,9 +295,14 @@ main .list>.item:nth-child(4n):not([style*="--cc"]):not(.calc){border-left:6px s
 .tabs button:nth-child(4).on{background:var(--p4)}
 .tabs button:nth-child(1) svg{stroke:#C77D0A}.tabs button:nth-child(2) svg{stroke:var(--p2b)}.tabs button:nth-child(3) svg{stroke:var(--p3b)}.tabs button:nth-child(4) svg{stroke:var(--p4b)}.tabs button:nth-child(5) svg{stroke:#C77D0A}.tabs button:nth-child(6) svg{stroke:var(--p2b)}
 .tabs button.on{color:var(--ink)}
+/* v0.25 報名、考試欄位左側弧形邊 */
+.sch .reg,.xp .reg{border-left:7px solid #1E88C8;border-radius:14px}
+.sch .exm,.xp .exm{border-left:7px solid #F5A623;border-radius:14px}
+.daily{background:var(--surface);border:2px solid #1E88C8;border-left:7px solid #1E88C8;border-radius:14px}
+.daily>div:first-child{font-weight:700}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.24</small></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
+<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.25</small></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <nav class="tabs" id="tabs" aria-label="主選單"></nav>
 <div id="modal"></div>
@@ -308,11 +313,12 @@ main .list>.item:nth-child(4n):not([style*="--cc"]):not(.calc){border-left:6px s
 'use strict';
 var GUEST=(location.hash==='#guest');
 var KEY='ipas-nz-l1-v1', PASS=70, SUBS=[], SUB=null, CURKEY='ipas-nz-cur', VERKEY='ipas-nz-ver';
-var APP_VER='0.24';
+var APP_VER='0.25';
 var UPD=JSON.parse(document.getElementById('inline-updates').textContent),UPDBY={};UPD.items.forEach(function(u){UPDBY[u.id]=u;});
 var OLD_URL='https://claude.ai/artifact/QueEv6tD3g274UhXoCsFzS',SITE_URL='https://lunpei1112-max.github.io/netzero-ipas/';
 var ISOLD=(location.protocol!=='file:'&&!!SITE_URL&&location.href.indexOf(SITE_URL)!==0);
 var CHANGELOG=[
+ {v:'0.25',d:'2026-12-28',t:["倒數視窗與考試日程頁的「報名」「考試」欄位加上左側邊條，藍色是報名、橘色是考試；首頁「一日一碳」改為白底藍框，更容易辨認", "更新時不會清掉你已記錄的題數與輪次。"]},
  {v:'0.24',d:'2026-12-28',t:["修正：速記卡分類不再出現沒有卡片的「E116」", "畫面改為森林綠漸層，搭配橘、藍、粉、紫陪襯色（淺色與深色模式都套用）", "新增大字模式：按右上角「大字」，題目、選項、講義、倒數視窗一起放大，再按一次恢復", "更新時不會清掉你已記錄的題數與輪次。"]},
  {v:'0.23',d:'2026-12-28',t:["「116 年考試日程與報名」改為初級、中級同一頁顯示（初級在上），不論目前選哪一科都看得到兩級", "更新時不會清掉你已記錄的題數與輪次。"]},
  {v:'0.22',d:'2026-12-28',t:["新增考試倒數視窗：開啟 App 就看到中級、初級下一場考試還有幾天，可勾選「今天不再顯示」", "可以自己指定目標梯次；首頁點倒數卡片可再打開", "新增「116 年考試日程與報名」講義頁（依 116 年度簡章），報名與考試日期用不同顏色標示", "考試規則更新為 116 年度（中級每科 90 分鐘、成績保留到第三年度年底）", "更新時不會清掉你已記錄的題數與輪次。"]},
@@ -1297,7 +1303,7 @@ hydrate().then(function(){return loadJSON('subjects');}).then(function(list){
 <script>
 /* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
 (function(){
-var CUR="v0.24",CHECKED="2026-12-24",NOTES=["修正：速記卡分類不再出現沒有卡片的「E116」", "畫面改為森林綠漸層，搭配橘、藍、粉、紫陪襯色（淺色與深色模式都套用）", "新增大字模式：按右上角「大字」，題目、選項、講義、倒數視窗一起放大，再按一次恢復", "更新不會清掉你的學習紀錄"],KEY="ipas-nz-seen";
+var CUR="v0.25",CHECKED="2026-12-24",NOTES=["倒數視窗與考試日程頁的「報名」「考試」欄位加上左側邊條，藍色是報名、橘色是考試；首頁「一日一碳」改為白底藍框，更容易辨認", "更新不會清掉你的學習紀錄"],KEY="ipas-nz-seen";
 function box(title,lines,label,fn){
   var old=document.getElementById('upd-box');if(old)old.remove();
   var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
