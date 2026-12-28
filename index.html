@@ -59,6 +59,7 @@ li{margin:0 0 6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:500}
 .btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn.ghost{background:transparent}
+.btn.bk{background:#14603f;border:2px solid #14603f;color:#fff;font-weight:700;font-size:16px;min-height:46px;padding:9px 16px;box-shadow:0 2px 8px rgba(20,96,63,.3);white-space:nowrap;flex:none}
 .btn.bad{color:var(--bad);border-color:var(--bad)}
 .btn.block{display:flex;width:100%}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
@@ -309,7 +310,7 @@ a.item{color:inherit;text-decoration:none}
 .daily>div:first-child{font-weight:700}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.38</small> <button type="button" id="aboutbtn" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
+<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.39</small> <button type="button" id="aboutbtn" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <script>(function(){var E='';window.addEventListener('error',function(e){E=(e.message||'')+'（第 '+(e.lineno||'?')+' 行）';});window.addEventListener('unhandledrejection',function(e){E=String(e.reason);});
 setTimeout(function(){var m=document.getElementById('main');if(!m||m.innerHTML.indexOf('>載入中…<')<0)return;var why=E?'程式錯誤：'+E:(document.readyState==='loading'?'內容約 1.3 MB，還沒下載完。請到訊號較好的地方再等一下。':'內容已下載，但程式沒有完成啟動。');var d=document.createElement('div');d.className='card';var p=document.createElement('p');p.textContent=why+' 請把這個畫面拍給作者。學習紀錄不會因此清掉。';var b=document.createElement('button');b.className='btn pri';b.textContent='重新整理';b.onclick=function(){location.reload();};d.appendChild(p);d.appendChild(b);m.appendChild(d);},12000);})();</script>
@@ -322,12 +323,13 @@ setTimeout(function(){var m=document.getElementById('main');if(!m||m.innerHTML.i
 'use strict';
 var GUEST=(location.hash==='#guest');
 var KEY='ipas-nz-l1-v1', PASS=70, SUBS=[], SUB=null, CURKEY='ipas-nz-cur', VERKEY='ipas-nz-ver';
-var APP_VER='0.38';
+var APP_VER='0.39';
 var FB_URL='https://docs.google.com/forms/d/e/1FAIpQLSfWsyPznAvMQQQdt9XZ6TLPk_Rhc9lrQdyZh6Jh8g_1OIc0Lw/viewform?usp=pp_url&entry.33860576='+encodeURIComponent('v'+APP_VER);
 var UPD=JSON.parse(document.getElementById('inline-updates').textContent),UPDBY={};UPD.items.forEach(function(u){UPDBY[u.id]=u;});
 var OLD_URL='https://claude.ai/artifact/QueEv6tD3g274UhXoCsFzS',SITE_URL='https://lunpei1112-max.github.io/netzero-ipas/';
 var ISOLD=(location.protocol!=='file:'&&!!SITE_URL&&location.href.indexOf(SITE_URL)!==0);
 var CHANGELOG=[
+ {v:'0.39',d:'2026-12-28',t:["「結束」「返回講義」等返回按鈕改成深綠色實心，比較好找", "講義每一章最下面也有「返回講義」"]},
  {v:'0.38',d:'2026-12-28',t:["匿名回饋改成明顯的按鈕：「關於」最上面、每題解析下方、模擬考逐題檢討", "從題目點回饋時，科目與題號自動帶入表單"]},
  {v:'0.37',d:'2026-12-28',t:["「關於」與每題解析下方加上「題庫持續查證中」與匿名回饋連結，解析附題號"]},
  {v:'0.36',d:'2026-12-28',t:["232 題原有的內部審題筆記全部移除或改寫成看得懂的出處說明", "修正錯誤：電動機車與小客車新車市售比 100% 的目標年是 2040 年（原寫機車 2035 年）", "初級科目一補上考點依據（標「新增」）；數題題幹改得更明確"]},
@@ -453,7 +455,7 @@ function updTag(){return '<span class="chip warn">v'+UPD.ver+' 已更新</span> 
 function updOne(id){var u=UPDBY[id];if(!u)return '';return '<div class="updi"><p><span class="pill">'+esc(u.type)+'</span> <b>'+esc(u.t)+'</b></p><p><b>原本：</b>'+esc(u.before)+'</p><p><b>現在：</b>'+esc(u.after)+'</p><p class="sm"><b>依據：</b>'+u.src.map(function(s){return '<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.n)+'</a>';}).join('、')+'<br>公告／版本日期：'+esc(u.date)+'　查核日期：'+esc(UPD.checked)+'（v'+esc(UPD.ver)+'）</p></div>';}
 function updBox(ids,open){return '<details class="upd"'+(open?' open':'')+'><summary>'+updTag()+'看更新對照</summary><div>'+ids.map(updOne).join('')+'</div></details>';}
 function vUpdates(){
-  var h='<button class="btn ghost" data-act="updOff" style="margin:0 0 8px -8px">← 返回我的</button><h2>更新對照（v'+UPD.ver+'）</h2>';
+  var h='<button class="btn bk" data-act="updOff" style="margin:0 0 12px">← 返回我的</button><h2>更新對照（v'+UPD.ver+'）</h2>';
   h+='<div class="callout tip"><b>查核至 '+esc(UPD.checked)+'</b><p>做法：講義與速記卡逐條讀；3,961 題用程式依法規、標準、日期等關鍵字篩選後逐題讀；再回查主管機關或標準組織的公告。仍可能有遺漏，也不代表之後沒有新公告，請以官方最新公告與考試簡章為準。</p></div>';
   ['勘誤','法規／標準更新','草案（尚未定案）'].forEach(function(t){var l=UPD.items.filter(function(u){return u.type===t;});h+='<div class="glabel">'+t+'（'+l.length+'）</div>';
     l.forEach(function(u){h+='<details class="upd"><summary>'+esc(u.t)+'</summary><div>'+updOne(u.id)+(u.q.length?'<p class="sm muted">相關題號：'+esc(u.q.join('、'))+'</p>':'')+'</div></details>';});});
@@ -617,7 +619,7 @@ function vLearn(){
 function vSection(){
   var s=D.notes.sections.filter(function(x){return x.id===ui.sec;})[0];
   if(!s){ui.sec=null;return vLearn();}
-  var h='<button class="btn ghost" data-act="backSec" style="margin:0 0 8px -8px">← 返回講義</button>';
+  var h='<button class="btn bk" data-act="backSec" style="margin:0 0 12px">← 返回講義</button>';
   h+='<div class="sec-h"><div class="row" style="margin-bottom:4px"><span class="chip">'+esc(lbl(s.id))+'</span>'+(S.read[s.id]?'<span class="pill good">已讀</span>':'')+'</div><h2 style="margin:0">'+secTag(s.id)+esc(s.title)+'</h2></div>';
   h+=blocks(s);
   var n=D.qs.filter(function(q){return q.code===s.id;}).length,cn=D.cards.filter(function(c){return c.code===s.id;}).length;
@@ -628,6 +630,7 @@ function vSection(){
   h+='</div></div>';
   var secs=D.notes.sections,i=secs.indexOf(s);
   h+='<div class="row between">'+(i>0?'<button class="btn ghost" data-act="openSec" data-v="'+secs[i-1].id+'">← 上一章</button>':'<span></span>')+(i<secs.length-1?'<button class="btn ghost" data-act="openSec" data-v="'+secs[i+1].id+'">下一章 →</button>':'<span></span>')+'</div>';
+  h+='<button class="btn bk block" data-act="backSec" style="margin:14px 0 4px">← 返回講義</button>';
   return h;
 }
 
@@ -744,7 +747,7 @@ function vQuiz(){
   var Q=ui.pq;
   if(Q.i>=Q.ids.length)return vQuizEnd();
   var q=qMap[Q.ids[Q.i]],p=Q.pick,L='ABCD',sel=Q.sel||[];
-  var h='<div class="qhead"><button class="btn ghost" data-act="quit" style="min-height:40px;padding:6px 10px">結束</button><div class="bar"><i style="width:'+pct(Q.i+(p!==null?1:0),Q.ids.length)+'%"></i></div><span class="mono sm">'+(Q.i+1)+'/'+Q.ids.length+'</span></div>';
+  var h='<div class="qhead"><button class="btn bk" data-act="quit">✕ 結束</button><div class="bar"><i style="width:'+pct(Q.i+(p!==null?1:0),Q.ids.length)+'%"></i></div><span class="mono sm">'+(Q.i+1)+'/'+Q.ids.length+'</span></div>';
   h+='<article class="qcard"><div class="row between"><span>'+kindChip(q)+'<span class="chip">'+esc(lbl(q.code))+'</span></span><span class="row" style="gap:8px"><button class="pill" data-act="calcOpen" style="border:1px solid var(--line);min-height:30px;padding:3px 10px">🧮 計算機</button><span class="dots" title="難度：'+DIFFN[q.d]+'">'+dots(q.d)+' '+DIFFN[q.d]+'</span></span></div>'+ctxHtml(q)+'<h2>'+stemHtml(q,p!==null)+(q.m&&!/複選/.test(q.q)?'（複選）':'')+'</h2>'+(q.k==='N'&&p===null?'<button class="btn block" data-act="calcOpen" style="margin:0 0 12px">🧮 這題要計算，開計算機</button>':'')+'<div class="opts">';
   q.o.forEach(function(o,i){
     var cls='opt';
@@ -857,7 +860,7 @@ function vResult(){
   return h;
 }
 function vReview(){
-  var L=S.last,Lt='ABCD',h='<button class="btn ghost" data-act="exView" data-v="result" style="margin:0 0 8px -8px">← 返回成績</button><h2>逐題檢討</h2><div class="seg"><button data-act="revOnly" data-v="0" class="'+(!ui.revOnly?'on':'')+'">全部</button><button data-act="revOnly" data-v="1" class="'+(ui.revOnly?'on':'')+'">只看錯題與未答</button></div>';
+  var L=S.last,Lt='ABCD',h='<button class="btn bk" data-act="exView" data-v="result" style="margin:0 0 12px">← 返回成績</button><h2>逐題檢討</h2><div class="seg"><button data-act="revOnly" data-v="0" class="'+(!ui.revOnly?'on':'')+'">全部</button><button data-act="revOnly" data-v="1" class="'+(ui.revOnly?'on':'')+'">只看錯題與未答</button></div>';
   L.ids.forEach(function(id,i){
     var q=qMap[id],a=L.ans[id],ok=okAns(q,a);if(ui.revOnly&&ok)return;
     h+='<div class="rev '+(ok?'ok':'no')+'"><div class="row between"><span class="mono sm">第 '+(i+1)+' 題 · '+lbl(q.code)+'</span><span class="pill '+(ok?'good':'bad')+'">'+(ok?'答對':(a===undefined?'未作答':'答錯'))+'</span></div>'+ctxHtml(q)+'<p style="margin:6px 0">'+nwTag(q)+'<b>'+(q.m?'（複選）':'')+esc(q.q)+'</b></p>';
@@ -938,7 +941,7 @@ function nv(id){var v=parseFloat($('#'+id).value);return isNaN(v)?null:v;}
 
 /* ---------- views: about ---------- */
 function vAbout(){
-  var m=D.notes.meta,h='<button class="btn ghost" data-act="aboutOff" style="margin:0 0 8px -8px">← 返回我的</button><div class="sec-h" style="--cc:var(--accent)"><h2 style="margin:0">關於這個 App</h2></div>';
+  var m=D.notes.meta,h='<button class="btn bk" data-act="aboutOff" style="margin:0 0 12px">← 返回我的</button><div class="sec-h" style="--cc:var(--accent)"><h2 style="margin:0">關於這個 App</h2></div>';
   h+='<div class="card" style="border:2px solid var(--accent)"><p style="margin:0 0 8px"><b>💬 發現問題，請告訴我</b><br><span class="sm">題庫持續查證中。看到可能錯的地方，歡迎匿名回饋，不收姓名、email。</span></p><a class="btn pri block fbbtn" href="'+FB_URL+'" target="_blank" rel="noopener noreferrer">填寫匿名回饋</a><p class="muted sm" style="margin:6px 0 0">做題時，每題解析下方也有回饋按鈕。</p></div>';
   h+='<div class="hello" style="margin-top:0"><p class="muted">iPAS 淨零碳規劃管理師 初、中級 備考練習工具<br>個人製作，非官方</p></div>';
   h+='<div class="free"><b>🌱 免費分享</b><br>這個 App 完全免費，是為了幫助同樣準備考試的朋友而做，沒有任何商業用途。歡迎個人學習使用與轉傳連結；轉載內容請註明出處。</div>';
@@ -1058,7 +1061,7 @@ function csMax(c){return c.steps.length*2;}
 function csStep(){var C=ui.cs,c=D.cases.filter(function(x){return x.id===C.id;})[0];return {c:c,st:c.steps[C.i]};}
 function vCase(){
   var C=ui.cs,c=D.cases.filter(function(x){return x.id===C.id;})[0],h='';
-  var top='<div class="qhead"><button class="btn ghost" data-act="caseExit" style="min-height:40px;padding:6px 10px">離開</button><div class="bar"><i style="width:'+pct(Math.max(0,C.i)+(C.picked!==null&&C.i>=0?1:0),c.steps.length)+'%"></i></div><span class="mono sm">'+(C.i<0?'開場':(C.i>=c.steps.length?'回顧':(C.i+1)+'/'+c.steps.length))+'</span></div>';
+  var top='<div class="qhead"><button class="btn bk" data-act="caseExit">✕ 離開</button><div class="bar"><i style="width:'+pct(Math.max(0,C.i)+(C.picked!==null&&C.i>=0?1:0),c.steps.length)+'%"></i></div><span class="mono sm">'+(C.i<0?'開場':(C.i>=c.steps.length?'回顧':(C.i+1)+'/'+c.steps.length))+'</span></div>';
   if(C.i<0){
     return top+'<article class="qcard"><h2>'+esc(c.icon||'')+' '+esc(c.title)+'</h2><p class="muted sm">'+esc(c.sub||'')+'</p><p>'+md(c.intro)+'</p><p class="sm muted">每一步選一個做法：最佳 2 分、可接受 1 分、錯誤 0 分。'+(S.cs&&S.cs[c.id]!==undefined?'你的最佳成績：'+S.cs[c.id]+' / '+csMax(c)+'。':'')+'</p><button class="btn pri block" data-act="caseNext">開始</button></article>';
   }
@@ -1342,7 +1345,7 @@ hydrate().then(slowGate).then(function(){return loadJSON('subjects');}).then(fun
 <script>
 /* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
 (function(){
-var CUR="v0.38",CHECKED="2026-12-24",NOTES=["匿名回饋改成明顯的按鈕：「關於」最上面、每題解析下方、模擬考逐題檢討", "從題目點回饋時，科目與題號自動帶入表單", "學習紀錄不會清掉"],KEY="ipas-nz-seen";
+var CUR="v0.39",CHECKED="2026-12-24",NOTES=["「結束」「返回講義」等返回按鈕改成深綠色實心，比較好找", "講義每一章最下面也有「返回講義」", "學習紀錄不會清掉"],KEY="ipas-nz-seen";
 function box(title,lines,label,fn){
   var old=document.getElementById('upd-box');if(old)old.remove();
   var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
