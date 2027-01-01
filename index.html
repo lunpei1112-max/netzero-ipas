@@ -313,7 +313,7 @@ a.item{color:inherit;text-decoration:none}
 .daily>div:first-child{font-weight:700}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.43</small> <button type="button" id="aboutbtn" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
+<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.44</small> <button type="button" id="aboutbtn" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <script>(function(){var E='';window.addEventListener('error',function(e){E=(e.message||'')+'（第 '+(e.lineno||'?')+' 行）';});window.addEventListener('unhandledrejection',function(e){E=String(e.reason);});
 setTimeout(function(){var m=document.getElementById('main');if(!m||m.innerHTML.indexOf('>載入中…<')<0)return;var why=E?'程式錯誤：'+E:(document.readyState==='loading'?'內容約 1.3 MB，還沒下載完。請到訊號較好的地方再等一下。':'內容已下載，但程式沒有完成啟動。');var d=document.createElement('div');d.className='card';var p=document.createElement('p');p.textContent=why+' 請把這個畫面拍給作者。學習紀錄不會因此清掉。';var b=document.createElement('button');b.className='btn pri';b.textContent='重新整理';b.onclick=function(){location.reload();};d.appendChild(p);d.appendChild(b);m.appendChild(d);},12000);})();</script>
@@ -326,13 +326,14 @@ setTimeout(function(){var m=document.getElementById('main');if(!m||m.innerHTML.i
 'use strict';
 var GUEST=(location.hash==='#guest');
 var KEY='ipas-nz-l1-v1', PASS=70, SUBS=[], SUB=null, CURKEY='ipas-nz-cur', VERKEY='ipas-nz-ver';
-var APP_VER='0.43';
+var APP_VER='0.44';
 var FB_URL='https://docs.google.com/forms/d/e/1FAIpQLSfWsyPznAvMQQQdt9XZ6TLPk_Rhc9lrQdyZh6Jh8g_1OIc0Lw/viewform?usp=pp_url&entry.33860576='+encodeURIComponent('v'+APP_VER);
 var UPD=JSON.parse(document.getElementById('inline-updates').textContent),UPDBY={};UPD.items.forEach(function(u){UPDBY[u.id]=u;});
 var OLD_URL='https://claude.ai/artifact/QueEv6tD3g274UhXoCsFzS',SITE_URL='https://lunpei1112-max.github.io/netzero-ipas/';
 var ISOLD=(location.protocol!=='file:'&&!!SITE_URL&&location.href.indexOf(SITE_URL)!==0);
 var CHANGELOG=[
- {v:'0.43',d:'2026-12-31',t:["標題旁新增「↗ 分享」，可直接傳給朋友", "分享出去的連結會顯示預覽卡片（圖示、名稱與簡介）"]},
+ {v:'0.44',d:'2027-01-01',t:["「更新對照」標題改為目前版號，並註明法規查核停在哪一版", "講義與題目沒有改動，您的練習紀錄不受影響"]},
+  {v:'0.43',d:'2026-12-31',t:["標題旁新增「↗ 分享」，可直接傳給朋友", "分享出去的連結會顯示預覽卡片（圖示、名稱與簡介）"]},
  {v:'0.42',d:'2026-12-29',t:["621 題時效備註改為「查核日期＋依據」，有官方網址者附連結", "修正自願減量專案邊界的三年規定（原本方向寫反）", "CBAM 內含排放、金管會第三階段、台電結算等依現行版本更新", "每項修改可在「更新對照」看原本寫與現在改"]},
  {v:'0.41',d:'2026-12-29',t:["更新對照重查：金管會永續揭露改為「預計 2027 年 1 月實施」，每項寫明原本與現在", "修正 ETS 試行年份為 2027–2028 年", "新增環境部反漂綠指引（12/28）", "初級科目一 23 題補上原文依據"]},
  {v:'0.40',d:'2026-12-29',t:["4 張計算速記卡補上已知條件（太陽光電回收年限等）", "新增「👋 這個 App 我有在用」打招呼按鈕（我的、關於）", "按「點此更新」後顯示「更新中」畫面"]},
@@ -463,7 +464,8 @@ function revHtml(u){var r=u.rev;return r?'<div class="callout warn"><b>'+esc(r.d
 function updOne(id){var u=UPDBY[id];if(!u)return '';return '<div class="updi">'+(u.v?'':revHtml(u))+'<p><span class="pill">'+esc(u.type)+'</span> <b>'+esc(u.t)+'</b></p><p><b>原本寫：</b>'+esc(u.before)+'</p><p><b>現在改：</b>'+esc(u.after)+'</p><p class="sm"><b>依據：</b>'+u.src.map(function(s){return s.u?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.n)+'</a>':esc(s.n);}).join('、')+'<br>公告／版本日期：'+esc(u.date)+'　查核日期：'+esc(UPD.checked)+'（v'+esc(UPD.ver)+'）</p></div>';}
 function updBox(ids,open){return '<details class="upd"'+(open?' open':'')+'><summary>'+updTag()+'看更新對照</summary><div>'+ids.map(updOne).join('')+'</div></details>';}
 function vUpdates(){
-  var h='<button class="btn bk" data-act="updOff" style="margin:0 0 12px">← 返回我的</button><h2>更新對照（v'+UPD.ver+'）</h2>';
+  var h='<button class="btn bk" data-act="updOff" style="margin:0 0 12px">← 返回我的</button><h2>更新對照（v'+APP_VER+'）</h2>';
+  h+='<div class="callout tip"><b>各版改了什麼</b><p>v0.18～v0.42：法規與標準查核、勘誤與更新，內容見本頁清單。<br>v0.43～v0.44：只改功能與本頁顯示，講義與題目沒有改動。</p></div>';
   h+='<div class="callout tip"><b>查核至 '+esc(UPD.checked)+'</b><p>範圍：12/29 逐題查核 621 題有時效備註的題目，題目下方註明依據；「查過沒有變動」與「待確認」兩張清單只抽查一部分，其餘沿用 12/24 結果。首次盤點做法：講義與速記卡逐條讀、題目用關鍵字篩選後逐題讀。仍可能有遺漏，也不代表之後沒有新公告，請以官方最新公告與考試簡章為準。</p></div>';
   [['v0.42 這次改了什麼',function(u){return u.v==='0.42';}],['v0.41 改了什麼',function(u){return u.rev&&!u.v;}]].forEach(function(g){var rv=UPD.items.filter(g[1]);if(!rv.length)return;h+='<div class="glabel">'+g[0]+'（'+rv.length+'）</div><div class="card">'+rv.map(function(u){return '<p><b>'+esc(u.t)+'</b><br><span class="sm">原本寫：'+esc(u.rev.was)+'<br>現在改：<b>'+esc(u.rev.now)+'</b></span></p>';}).join('')+'</div>';});
   ['勘誤','法規／標準更新','草案（尚未定案）'].forEach(function(t){var l=UPD.items.filter(function(u){return u.type===t;});h+='<div class="glabel">'+t+'（'+l.length+'）</div>';
@@ -1096,7 +1098,7 @@ function vMe(){
   if(ui.about)return vAbout();
   var st=stat(),wrongIds=Object.keys(S.wrong).filter(function(id){return qMap[id];}),h='<h2>我的</h2>';
   h+='<button class="item" data-act="aboutOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📖</span><span class="grow"><span class="t">關於這個 App</span><br><span class="s">設計初衷、使用方法、作者與製作說明</span></span><span class="r">›</span></button>';
-  h+='<button class="item" data-act="updOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📌</span><span class="grow"><span class="t">更新對照（v'+UPD.ver+'）</span><br><span class="s">所列項目查核至 '+UPD.checked+'</span></span><span class="r">›</span></button>';
+  h+='<button class="item" data-act="updOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📌</span><span class="grow"><span class="t">更新對照（v'+APP_VER+'）</span><br><span class="s">所列項目查核至 '+UPD.checked+'</span></span><span class="r">›</span></button>';
   h+='<div style="margin:0 0 12px">'+hiBtn()+'</div>';
   h+='<a class="item" id="fbbtn" href="'+FB_URL+'" target="_blank" rel="noopener noreferrer" style="margin:0 0 12px"><span class="bi" style="font-size:22px">💬</span><span class="grow"><span class="t">意見回饋</span><br><span class="s">匿名 Google 表單，看不懂或有錯都歡迎告訴我</span></span><span class="r">↗</span></a>';
   h+=storageCard();
@@ -1364,7 +1366,7 @@ hydrate().then(slowGate).then(function(){return loadJSON('subjects');}).then(fun
 <script>
 /* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
 (function(){
-var CUR="v0.43",CHECKED="2026-12-29",NOTES=["標題旁新增「↗ 分享」，可直接傳給朋友", "分享出去的連結會顯示預覽卡片（圖示、名稱與簡介）", "更新不會清掉你的學習紀錄"],KEY="ipas-nz-seen";
+var CUR="v0.44",CHECKED="2027-01-01",NOTES=["「更新對照」標題改為目前版號，並註明法規查核停在哪一版", "講義與題目沒有改動，您的練習紀錄不受影響"],KEY="ipas-nz-seen";
 function box(title,lines,label,fn){
   var old=document.getElementById('upd-box');if(old)old.remove();
   var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
