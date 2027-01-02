@@ -313,7 +313,7 @@ a.item{color:inherit;text-decoration:none}
 .daily>div:first-child{font-weight:700}
 </style>
 
-<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.44</small> <button type="button" id="aboutbtn" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
+<div class="top"><h1 id="ttl">iPAS淨零碳規劃管理師初、中級鑑定特訓App <small id="appver" style="opacity:.7;font-size:11px;font-weight:400;white-space:nowrap">v0.45</small> <button type="button" id="aboutbtn" class="aboutbtn" data-act="aboutOn" aria-label="關於這個 App">ⓘ 關於</button> <button type="button" class="aboutbtn" id="sharebtn" data-act="share" aria-label="分享這個 App">↗ 分享</button></h1><span class="topbtns"><button class="subbtn" id="subbtn" data-act="subPick" aria-label="切換科目">初級 · 科目一 ▾</button><button type="button" class="fontbtn" id="fontbtn" data-act="bigFont" aria-pressed="false">大字</button></span></div>
 <main id="main" aria-live="polite"><p class="muted">載入中…</p></main>
 <script>(function(){var E='';window.addEventListener('error',function(e){E=(e.message||'')+'（第 '+(e.lineno||'?')+' 行）';});window.addEventListener('unhandledrejection',function(e){E=String(e.reason);});
 setTimeout(function(){var m=document.getElementById('main');if(!m||m.innerHTML.indexOf('>載入中…<')<0)return;var why=E?'程式錯誤：'+E:(document.readyState==='loading'?'內容約 1.3 MB，還沒下載完。請到訊號較好的地方再等一下。':'內容已下載，但程式沒有完成啟動。');var d=document.createElement('div');d.className='card';var p=document.createElement('p');p.textContent=why+' 請把這個畫面拍給作者。學習紀錄不會因此清掉。';var b=document.createElement('button');b.className='btn pri';b.textContent='重新整理';b.onclick=function(){location.reload();};d.appendChild(p);d.appendChild(b);m.appendChild(d);},12000);})();</script>
@@ -326,12 +326,13 @@ setTimeout(function(){var m=document.getElementById('main');if(!m||m.innerHTML.i
 'use strict';
 var GUEST=(location.hash==='#guest');
 var KEY='ipas-nz-l1-v1', PASS=70, SUBS=[], SUB=null, CURKEY='ipas-nz-cur', VERKEY='ipas-nz-ver';
-var APP_VER='0.44';
+var APP_VER='0.45';
 var FB_URL='https://docs.google.com/forms/d/e/1FAIpQLSfWsyPznAvMQQQdt9XZ6TLPk_Rhc9lrQdyZh6Jh8g_1OIc0Lw/viewform?usp=pp_url&entry.33860576='+encodeURIComponent('v'+APP_VER);
 var UPD=JSON.parse(document.getElementById('inline-updates').textContent),UPDBY={};UPD.items.forEach(function(u){UPDBY[u.id]=u;});
 var OLD_URL='https://claude.ai/artifact/QueEv6tD3g274UhXoCsFzS',SITE_URL='https://lunpei1112-max.github.io/netzero-ipas/';
 var ISOLD=(location.protocol!=='file:'&&!!SITE_URL&&location.href.indexOf(SITE_URL)!==0);
 var CHANGELOG=[
+ {v:'0.45',d:'2027-01-02',t:["「我的」頁的意見回饋改成紅色大按鈕，更容易找到", "講義與題目沒有改動，您的練習紀錄不受影響"]},
  {v:'0.44',d:'2027-01-01',t:["「更新對照」標題改為目前版號，並註明法規查核停在哪一版", "講義與題目沒有改動，您的練習紀錄不受影響"]},
   {v:'0.43',d:'2026-12-31',t:["標題旁新增「↗ 分享」，可直接傳給朋友", "分享出去的連結會顯示預覽卡片（圖示、名稱與簡介）"]},
  {v:'0.42',d:'2026-12-29',t:["621 題時效備註改為「查核日期＋依據」，有官方網址者附連結", "修正自願減量專案邊界的三年規定（原本方向寫反）", "CBAM 內含排放、金管會第三階段、台電結算等依現行版本更新", "每項修改可在「更新對照」看原本寫與現在改"]},
@@ -1099,8 +1100,7 @@ function vMe(){
   var st=stat(),wrongIds=Object.keys(S.wrong).filter(function(id){return qMap[id];}),h='<h2>我的</h2>';
   h+='<button class="item" data-act="aboutOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📖</span><span class="grow"><span class="t">關於這個 App</span><br><span class="s">設計初衷、使用方法、作者與製作說明</span></span><span class="r">›</span></button>';
   h+='<button class="item" data-act="updOn" style="margin:0 0 12px"><span class="bi" style="font-size:22px">📌</span><span class="grow"><span class="t">更新對照（v'+APP_VER+'）</span><br><span class="s">所列項目查核至 '+UPD.checked+'</span></span><span class="r">›</span></button>';
-  h+='<div style="margin:0 0 12px">'+hiBtn()+'</div>';
-  h+='<a class="item" id="fbbtn" href="'+FB_URL+'" target="_blank" rel="noopener noreferrer" style="margin:0 0 12px"><span class="bi" style="font-size:22px">💬</span><span class="grow"><span class="t">意見回饋</span><br><span class="s">匿名 Google 表單，看不懂或有錯都歡迎告訴我</span></span><span class="r">↗</span></a>';
+  h+='<div style="margin:0 0 12px"><a class="btn block fbbtn" id="fbbtn" href="'+FB_URL+'" target="_blank" rel="noopener noreferrer">💬 匿名意見回饋</a><p class="muted sm" style="margin:4px 0 0;text-align:center">看不懂、找不到、覺得有錯都歡迎告訴作者。</p>'+hiBtn()+'</div>';
   h+=storageCard();
   h+='<div class="card"><div class="row between"><div class="grow"><b>訪客模式</b><div class="sm muted">'+(GUEST?'目前開啟中：不儲存任何紀錄，關閉頁面即清空。':'開啟後不儲存任何資料，關閉頁面就全部清空。')+'</div></div><button class="btn '+(GUEST?'pri':'')+'" data-act="'+(GUEST?'guestOff':'guestOn')+'">'+(GUEST?'關閉':'開啟')+'</button></div><details style="margin-top:8px"><summary>隱私與資料說明</summary><div class="sm"><p>沒有登入、帳號或密碼，也不蒐集個人資料、不使用 Cookie 或追蹤工具。</p><p>答題紀錄、錯題與進度只存在你自己這支裝置的瀏覽器裡，不會傳到任何地方；換裝置需自行匯出備份碼。要清除，到本頁最下方「清除所有學習紀錄」。</p><p>想一開始就進入訪客模式，可在網址最後加上 #guest。</p><p>頁面由第三方網站空間提供，其伺服器可能有一般連線紀錄，不是本 App 蒐集的。</p></div></details></div>';
   h+='<div class="stats"><div class="stat"><b>'+st.done+'/'+st.n+'</b><span>已答題數</span></div><div class="stat"><b>'+(st.done?pct(st.good,st.done)+'%':'–')+'</b><span>最近答對率</span></div><div class="stat"><b>'+wrongIds.length+'</b><span>錯題本</span></div></div>';
@@ -1366,7 +1366,7 @@ hydrate().then(slowGate).then(function(){return loadJSON('subjects');}).then(fun
 <script>
 /* 更新提示：版本只記在使用者自己的裝置，不上傳任何資料 */
 (function(){
-var CUR="v0.44",CHECKED="2027-01-01",NOTES=["「更新對照」標題改為目前版號，並註明法規查核停在哪一版", "講義與題目沒有改動，您的練習紀錄不受影響"],KEY="ipas-nz-seen";
+var CUR="v0.45",CHECKED="2027-01-01",NOTES=["「我的」頁的意見回饋改成紅色大按鈕，更容易找到", "講義與題目沒有改動，您的練習紀錄不受影響"],KEY="ipas-nz-seen";
 function box(title,lines,label,fn){
   var old=document.getElementById('upd-box');if(old)old.remove();
   var d=document.createElement('div');d.id='upd-box';d.setAttribute('role','status');
